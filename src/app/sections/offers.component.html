@@ -1,0 +1,14 @@
+  <section class="sec" id="packs">
+    <div class="sh"><div><h2>{{ language.language() === 'en' ? 'Recommended for you' : 'Recommandé pour vous' }}</h2><p>{{ language.language() === 'en' ? 'Choose your ritual. Every set arrives in its rose gift box, delivery 6 DT.' : 'Choisissez votre rituel. Chaque pack arrive dans son écrin rose, livraison 6 DT.' }}</p></div></div>
+    <div class="pks">
+      @for (pack of packs; track pack.slug) {
+        <article class="pk" [class.top]="pack.badge">
+          <div class="ph"><img [src]="'/images/maquette-' + pack.image + '.jpg'" [alt]="pack.name" loading="lazy">@if (pack.badge) { <em>{{ language.language() === 'en' ? 'Bestseller' : pack.badge }}</em> }</div>
+          <h3>{{ language.language() === 'en' ? englishName(pack.slug) : pack.name }}</h3>
+          <ul>@for (line of pack.lines; track line) { <li><i class="fa-solid fa-check" aria-hidden="true"></i>{{ language.language() === 'en' ? englishLine(line) : line }}</li> }</ul>
+          <div class="pr"><b>{{ price(pack.slug, pack.price) }}</b>@if (pack.oldPrice) { <s>{{ pack.oldPrice }} DT</s> }</div>
+          <button type="button" class="btn" [class.o]="pack.slug !== 'pack-signature'" [disabled]="!product(pack.slug)?.id" (click)="choosePack(pack.slug)"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>{{ language.language() === 'en' ? 'Add' : 'Ajouter' }}</button>
+        </article>
+      }
+    </div>
+  </section>

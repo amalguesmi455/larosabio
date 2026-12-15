@@ -1,0 +1,28 @@
+:host{display:block;}
+.rtl{position:relative;overflow:hidden}
+.rg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:clamp(70px,12vw,170px)}
+.rc{position:relative;height:580px}.rc img{position:absolute;border-radius:22px;object-fit:cover;box-shadow:0 24px 50px rgb(115 20 52/.2)}.rc .c1{width:58%;height:70%;left:0;top:0}.rc .c2{width:52%;height:58%;right:0;bottom:0}
+.rt h2{font-size:clamp(36px,4.6vw,60px);margin:10px 0 14px}.rt p{color:var(--mut)}
+.sl{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px;counter-reset:s}.sl li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.35s}.sl li:hover{transform:translateX(8px);border-color:var(--rose)}
+.sl li::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--on);font:700 18px 'Cormorant Garamond',serif}.sl b{display:block}.sl span{color:var(--mut);font-size:13.5px}
+@media(max-width:900px){
+.rg{grid-template-columns:1fr}.rc{height:420px}}
+.rc .js{left:50%;top:52%;width:44%}
+.rc .c3{width:30%;aspect-ratio:1;height:auto;left:38%;top:56%;border-radius:50%;object-fit:cover;border:6px solid var(--bg)}
+.rt .sl li{opacity:0}.rt.in .sl li{animation:rise .8s both}.rt.in .sl li:nth-child(1){animation-delay:.3s}.rt.in .sl li:nth-child(2){animation-delay:.6s}.rt.in .sl li:nth-child(3){animation-delay:.9s}
+.rt.in .sl li{opacity:1}
+.rj{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;translate:-50% -50%;z-index:3}
+.rj .b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--bg)}
+.rj .f{position:absolute;left:-6%;top:14%;width:112%;height:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 20px 20px rgb(115 20 52/.3));will-change:transform}
+.rc .c3{left:2%;top:66%;width:24%}.rg circle{fill:none;stroke:var(--line);stroke-width:3}
+.rj{cursor:pointer}
+.rj .b{clip-path:circle(0 at 50% 50%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.rj .f{left:7%;top:23%;width:86%;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.rj.open .b{clip-path:circle(71% at 50% 50%)}
+.rj.open .f{transform:translate(36%,-52%) scale(.38) rotate(8deg)}
+.sl li{opacity:1!important}
+.par{translate:none!important;transform:none!important}
+
+
+
+.bgt{display:none!important}

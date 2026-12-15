@@ -1,0 +1,34 @@
+    <main class="admin-page">
+      <header class="admin-header"><a href="/" class="brand"><img src="/images/la-rosa-logo.jpeg" alt="La Rosa Bio" width="135" height="40"></a><span>ESPACE ADMIN</span></header>
+      @if (!token()) {
+        <section class="admin-login"><span class="eyebrow">ACCÈS SÉCURISÉ</span><h1>Bienvenue.</h1><p>Gérez les commandes et les produits La Rosa Bio.</p>
+          <form (ngSubmit)="login()"><label>Mot de passe<input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" required></label><button class="button button-dark" [disabled]="busy()">{{ busy() ? 'Connexion…' : 'Se connecter' }} <span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></button><p class="form-feedback feedback-error" aria-live="polite">{{ error() }}</p></form>
+        </section>
+      } @else {
+        <section class="admin-content"><div class="admin-title"><div><span class="eyebrow">GESTION DE BOUTIQUE</span><h1>La Rosa Bio</h1></div><button class="button button-outline" (click)="logout()">Déconnexion</button></div>
+          <nav class="admin-tabs" aria-label="Gestion admin"><button type="button" [class.tab-active]="view() === 'orders'" (click)="view.set('orders')">Commandes · {{ orders().length }}</button><button type="button" [class.tab-active]="view() === 'products'" (click)="view.set('products')">Produits · {{ products().length }}</button></nav>
+          @if (error()) { <p class="admin-error" aria-live="polite">{{ error() }}</p> }
+          @if (notice()) { <p class="admin-notice" aria-live="polite">{{ notice() }}</p> }
+          @if (busy()) { <p class="admin-empty">Chargement…</p> }
+          @else if (view() === 'orders') {
+            @if (!orders().length) { <p class="admin-empty">Aucune commande pour le moment.</p> }
+            @else { <div class="orders-table-wrap"><table class="orders-table"><thead><tr><th>Commande</th><th>Coordonnées</th><th>Articles</th><th>Total</th><th>Date</th><th>Statut</th></tr></thead><tbody>
+              @for (order of orders(); track order._id) {
+                <tr><td><b>{{ order.fullName }}</b><small>{{ order.phone }}</small></td><td>{{ order.address }}<small>{{ order.city }}</small></td><td>@for (item of order.items; track item.name) { <small>{{ item.name }} <i class="fa-solid fa-xmark" aria-hidden="true"></i> {{ item.quantity }}</small> }</td><td>{{ (order.total / 1000).toFixed(3) }} DT<small>Livraison {{ (order.deliveryFeeMillimes / 1000).toFixed(3) }} DT</small></td><td>{{ order.createdAt | date:'short':'':'fr-TN' }}</td><td><select [value]="order.status" (change)="updateStatus(order, $event)"><option value="new">Nouvelle</option><option value="confirmed">Confirmée</option><option value="shipped">Expédiée</option><option value="delivered">Livrée</option><option value="cancelled">Annulée</option></select></td></tr>
+              }
+            </tbody></table></div> }
+            <button class="text-link refresh-button" (click)="loadOrders()">Actualiser les commandes <i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
+          } @else {
+            <section class="admin-products"><h2>Catalogue</h2><p>Les prix sont enregistrés en millimes et utilisés par le serveur pour calculer les paniers.</p>
+              <div class="orders-table-wrap"><table class="orders-table product-table"><thead><tr><th>Nom</th><th>Slug</th><th>Description</th><th>Prix (TND)</th><th>Image</th><th>Visible</th><th></th></tr></thead><tbody>
+                @for (product of products(); track product._id) {
+                  <tr><td><input [name]="'name-' + product._id" [(ngModel)]="product.name" aria-label="Nom du produit"></td><td><input [name]="'slug-' + product._id" [(ngModel)]="product.slug" aria-label="Slug produit"></td><td><textarea [name]="'description-' + product._id" [(ngModel)]="product.description" aria-label="Description"></textarea></td><td><input type="number" min="0.001" step="0.001" [name]="'price-' + product._id" [ngModel]="priceTnd(product.priceMillimes)" (ngModelChange)="setPrice(product, $event)" placeholder="[X]" aria-label="Prix en dinars"></td><td><input [name]="'image-' + product._id" [(ngModel)]="product.imagePath" placeholder="/images/..." aria-label="Image du produit"></td><td><input type="checkbox" [name]="'active-' + product._id" [(ngModel)]="product.isActive" aria-label="Produit visible"></td><td><button type="button" class="button button-outline save-product" (click)="saveProduct(product)">Enregistrer</button></td></tr>
+                }
+              </tbody></table></div>
+              <form class="new-product-form" (ngSubmit)="createProduct()"><h3>Ajouter un produit</h3><div><label>Nom<input name="newName" [(ngModel)]="newProduct.name" required placeholder="Nom du produit"></label><label>Slug (facultatif)<input name="newSlug" [(ngModel)]="newProduct.slug" placeholder="poudre-depilatoire"></label><label>Prix en TND<input name="newPrice" [(ngModel)]="newProduct.priceTnd" type="number" min="0.001" step="0.001" placeholder="[X]"></label></div><label>Image de la galerie<input name="newImagePath" [(ngModel)]="newProduct.imagePath" placeholder="/images/nom-image.jpeg"></label><label>Description<textarea name="newDescription" [(ngModel)]="newProduct.description" placeholder="Informations produit vérifiées"></textarea></label><button class="button button-dark" [disabled]="busy()">Ajouter au catalogue <span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></button></form>
+            </section>
+          }
+        </section>
+      }
+    </main>
+  

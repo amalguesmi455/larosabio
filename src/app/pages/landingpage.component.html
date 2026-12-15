@@ -1,0 +1,24 @@
+    <lr-navbar [cartCount]="cartCount()" (cartOpen)="cartOpen.set(true)" />
+    <main id="top">
+      <lr-hero [products]="products()" (addToCart)="addToCart($event)" />
+      <lr-trust-bar />
+      <div class="w"><lr-problem-section /></div>
+      <div class="w"><lr-offers [products]="products()" (choose)="choosePack($event)" /></div>
+      <div class="w"><lr-product-showcase [products]="products()" (addToCart)="addToCart($event)" /></div>
+      <div class="w"><lr-campaign /></div>
+      <div class="w"><lr-use-steps /></div>
+      <div class="w"><lr-ingredient-notes /></div>
+      <div class="w"><lr-results /></div>
+      <div class="w"><lr-testimonials /></div>
+      <div class="w"><lr-brand-story /></div>
+      <div class="w"><lr-faq /></div>
+      <div class="w"><lr-final-cta [products]="products()" (choose)="choosePack($event)" /></div>
+      <div class="w"><lr-newsletter /></div>
+    </main>
+    <lr-footer />
+    <lr-cart-drawer [open]="cartOpen()" [items]="cart()" [products]="products()" [quote]="quote()" [quoteError]="quoteError()" (close)="cartOpen.set(false)" (continue)="continueShopping()" (checkout)="goToCheckout()" (itemsChange)="replaceCart($event)" (orderSuccess)="clearCart()" (quantityChange)="setQuantity($event)" (remove)="removeFromCart($event)" />
+    @if (showBar() && !cartOpen()) {
+      <div class="mbar" [class.show]="showBar()"><div><b>{{ language.language() === 'en' ? 'Prestige VIP set' : 'Pack Prestige VIP' }}</b><span>{{ preferredPrice() }} · {{ language.language() === 'en' ? 'gold jewel to win' : 'bijou en or à gagner' }}</span></div><button class="btn shine" type="button" (click)="choosePreferredPack()">{{ language.language() === 'en' ? 'Order' : 'Commander' }}</button></div>
+      <button class="dock show" type="button" (click)="choosePreferredPack()" [attr.aria-label]="language.language() === 'en' ? 'Choose the Prestige VIP set' : 'Choisir le Pack Prestige VIP'"><svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="29"/></svg><img src="/images/maquette-jarcut.webp" alt=""><span class="tip">{{ preferredPrice() }} · Prestige VIP</span></button>
+    }
+  

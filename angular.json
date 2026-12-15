@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "la-rosa-bio": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "lr",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/la-rosa-bio",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{"glob": "**/*", "input": "public"}],
+          "styles": ["src/styles.css"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {"budgets": [{"type":"initial","maximumWarning":"600kB","maximumError":"1MB"},{"type":"anyComponentStyle","maximumWarning":"8kB","maximumError":"12kB"}],"outputHashing":"all"},
+            "development": {"optimization": false,"extractLicenses": false,"sourceMap": true}
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {"builder":"@angular-devkit/build-angular:dev-server","options":{"proxyConfig":"proxy.conf.json"},"configurations":{"production":{"buildTarget":"la-rosa-bio:build:production"},"development":{"buildTarget":"la-rosa-bio:build:development"}},"defaultConfiguration":"development"}
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

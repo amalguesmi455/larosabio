@@ -1,0 +1,21 @@
+:host{display:block}
+.cta{position:relative;overflow:hidden;margin-top:56px;border-radius:30px;padding:60px 24px;text-align:center;color:#fff;background:linear-gradient(120deg,#731434,#9A2A55 60%,#C14A72)}
+.cta>.fa-spa{position:absolute;right:-30px;bottom:-40px;font-size:260px;opacity:.1}
+.cta h2{color:#fff;font-size:clamp(32px,4.6vw,56px)}
+.cta p{max-width:480px;margin:12px auto 26px;opacity:.9}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative}
+.cta .btn{background:#fff;color:#731434}
+.cta .btn:hover{background:#F8D6DE}
+.cta .btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+.cta .btn.ghost:hover{background:#fff;color:#731434}
+.cph{position:absolute;left:4%;bottom:0;width:230px;aspect-ratio:3/4;object-fit:cover;object-position:50% 15%;border-radius:999px 999px 0 0;box-shadow:0 20px 40px rgb(0 0 0/.25)}
+.pr4{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 24px;position:relative}
+.pr4 button{border:1px solid rgb(255 255 255/.25);border-radius:24px;background:rgb(255 255 255/.12);padding:9px 14px;color:#fff;font:600 11px Montserrat;cursor:pointer;transition:.25s}
+.pr4 button:hover{background:#fff;color:var(--brand);transform:translateY(-2px)}
+.pr4 button:disabled,.cta .btn:disabled{opacity:.55;cursor:not-allowed}
+.pr4 button:disabled:hover{background:rgb(255 255 255/.12);color:#fff;transform:none}
+.cd{position:relative;margin:0 auto 22px!important;text-align:center;max-width:none!important;font-weight:600;color:#DFB4B2}
+.cd b{font:700 24px 'Cormorant Garamond',serif}
+.sp{display:none}
+@media(max-width:1100px){.cph{display:none}}
+@media(max-width:600px){.cta{margin-top:36px;padding:42px 16px;border-radius:22px}.cta>.fa-spa{right:-24px;bottom:-28px;font-size:180px}.ctas{gap:8px}.ctas .btn{min-height:46px;height:auto;padding:12px 16px;font-size:11px}}

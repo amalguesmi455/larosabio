@@ -1,0 +1,12 @@
+:host{display:block;}
+footer{padding:56px 0 40px;margin-top:56px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}.fg h4{margin:0 0 12px;color:var(--ink);font-size:14px}.fg a{display:block;padding:3px 0}.fg a:hover{color:var(--rose)}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}footer{padding-bottom:110px}}
+footer::before{content:"";display:block;width:100%;height:96px;margin:0 0 40px;background:#EA99AF url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='96' fill='none' stroke='%23FAEBEC' stroke-width='1.5'><path d='M10 40Q11 60 28 62Q45 60 46 42Q33 43 28 56Q23 43 10 40ZM28 56V62M19 45Q22 37 28 34Q34 37 37 45'/></svg>") center repeat-x}
+footer a i{width:18px;margin-right:10px;vertical-align:-3px}
+
+@media(max-width:900px){footer{padding-bottom:110px}}
+@media(max-width:600px){.fg{grid-template-columns:1fr 1fr;gap:22px 16px}}
+.footer-logo{margin-bottom:12px}.copyright{margin-top:26px;font-size:12px}
+
+

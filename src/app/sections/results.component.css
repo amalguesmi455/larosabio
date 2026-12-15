@@ -1,0 +1,13 @@
+:host{display:block;}
+.rs{padding-top:56px}.rs .sh{justify-content:center;text-align:center}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(3){grid-column:1/-1;aspect-ratio:4/3;border-radius:26px}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end;max-width:980px;margin:0 auto}
+.gal figure{margin:0;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 50px rgb(115 20 52/.18)}.gal figure:nth-child(2){aspect-ratio:3/4.5}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.gal figure:hover img{transform:scale(1.07)}
+.gal figure.rv{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),opacity .9s,filter .9s}.gal figure.rv.in{clip-path:inset(0)}
+.gal figure.rv, .gal figure.rv.in{clip-path:none}
+.gal figure.rv{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+.gal img{translate:none!important;transform:none!important}
+.result-centered{object-position:60% 60%}.results-cta{text-align:center;margin-top:34px}
+
+

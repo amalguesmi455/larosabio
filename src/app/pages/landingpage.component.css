@@ -1,0 +1,15 @@
+:host{display:block;}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:34;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s}.mbar.show{transform:none}.mbar b{display:block;font-size:13px}.mbar span{font-size:12px;color:var(--mut)}.mbar .btn{height:44px;padding:0 22px}
+@media(max-width:900px){.mbar{display:flex}.dock{display:none}}
+.dock{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:36;width:72px;height:72px;border:0;border-radius:50%;background:var(--card);box-shadow:0 14px 34px rgb(115 20 52/.28);cursor:pointer;display:grid;place-items:center;transform:translateY(130px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dock.show{transform:none}.dock>img{width:46px}
+.dock .tip{position:absolute;left:84px;top:50%;translate:0 -50%;white-space:nowrap;background:var(--brand);color:var(--on);font:600 13px Montserrat;padding:10px 16px;border-radius:22px;opacity:0;transform:translateX(-8px);transition:.35s;pointer-events:none}
+.dock.say .tip, .dock:hover .tip{opacity:1;transform:none}.dock.hop{animation:hop .6s}
+.dock{display:none!important}
+
+.dock.show{display:grid}
+@media(max-width:760px){.mbar.show{transform:none}.dock.show{display:none}}
+@media(max-width:600px){.mbar{gap:8px;padding-inline:12px}.mbar b{font-size:11px}.mbar span{font-size:10px}.mbar .btn{height:42px;padding-inline:14px;font-size:11px;white-space:nowrap}}
+@media(max-width:360px){.mbar{padding-inline:8px}.mbar .btn{padding-inline:10px}}
+
+
